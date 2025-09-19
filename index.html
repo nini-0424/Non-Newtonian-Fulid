@@ -1,0 +1,736 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能自适应非牛顿流体减速带</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .img-caption {
+                font-size: 0.875rem;
+                color: #6b7280;
+                text-align: center;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3498db',
+                        secondary: '#2c3e50',
+                        accent: '#27ae60',
+                        light: '#f8f9fa',
+                        dark: '#34495e'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- 顶部横幅 -->
+    <header class="relative bg-gradient-to-r from-primary to-accent text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-3xl md:text-5xl font-bold mb-6 text-shadow">智能自适应非牛顿流体减速带</h1>
+                <p class="text-lg md:text-xl opacity-90">创新材料技术，重塑道路安全与舒适体验</p>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-50 to-transparent"></div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- 项目背景 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-history text-white"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary">项目背景</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <ol class="space-y-4 list-decimal list-inside">
+                            <li class="pl-2">传统橡胶或水泥减速带迫使所有车辆承受剧烈颠簸，不仅驾乘体验差，更对车辆悬挂、轮胎等部件造成持续性损伤。</li>
+                            <li class="pl-2">传统固定硬度减速带无法根据车速智能调节软硬度，导致低速守规车辆被迫承受不必要的颠簸惩罚，而超速车辆虽受冲击却未获得足够有效的减速阻力。</li>
+                        </ol>
+                        
+                        <div class="mt-6 p-4 bg-light rounded-lg">
+                            <h4 class="font-medium mb-2 flex items-center">
+                                <i class="fa fa-bar-chart text-primary mr-2"></i>
+                                传统减速带问题数据
+                            </h4>
+                            <ul class="text-sm space-y-2">
+                                <li>• 车辆通过传统减速带时平均颠簸强度达12G（重力加速度）</li>
+                                <li>• 每年因减速带导致的车辆悬挂系统维修费用超20亿元</li>
+                                <li>• 超过75%的驾驶员对传统减速带表示不满</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rounded-lg overflow-hidden shadow-md">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/4dd8d368646744919e89015f06d872cf~tplv-a9rns2rl98-image.image?rcl=20250919171424F122CE300D3A63583670&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1758878069&amp;x-signature=TJiJOlKMylZ5SQJe%2BqA2vpzYKSg%3D" alt="传统减速带带来的问题示意图" class="w-full h-full object-cover">
+                        <p class="img-caption">传统减速带导致车辆剧烈颠簸，影响驾乘体验与车辆寿命</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目内容 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-list-alt text-white"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary">项目内容</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <div class="grid md:grid-cols-5 gap-8">
+                    <div class="md:col-span-2 flex items-center">
+                        <p class="text-lg">开发一款"速度感知-自适应调节"于一体的智能非牛顿流体减速带。该产品核心利用非牛顿流体的剪切增稠特性，能根据车辆通过速度自动调节自身软硬度：超速时变硬提供有效阻力，低速时变软保障平稳通行。</p>
+                    </div>
+                    <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa fa-tachometer text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="font-semibold mb-2">速度感知</h3>
+                            <p class="text-sm text-gray-600">自动检测车辆通过速度</p>
+                        </div>
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa fa-sliders text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="font-semibold mb-2">自适应调节</h3>
+                            <p class="text-sm text-gray-600">根据速度改变自身软硬度</p>
+                        </div>
+                        <div class="bg-light rounded-lg p-4 text-center card-hover">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa fa-shield text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="font-semibold mb-2">安全保障</h3>
+                            <p class="text-sm text-gray-600">平衡道路安全与通行舒适</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目意义 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-lightbulb-o text-white"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary">项目意义</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-cogs text-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">智能精准管理</h3>
+                    <p>突破传统减速带"无差别惩罚"的局限，实现对超速行为的精准干预，提升交通管理公平性与效率。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-users text-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">人性化道路设施</h3>
+                    <p>在保障道路安全的同时，极大提升守规车辆的通行舒适度，增强公众对交通设施的满意度与接受度。</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover">
+                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-flask text-xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">新材料应用创新</h3>
+                    <p>将先进的非牛顿流体材料从实验室研究推向规模化、工程化的实际应用，开拓智能材料在智慧交通领域的新赛道。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目产出 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-cube text-white"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary">项目产出</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="rounded-lg overflow-hidden shadow-md">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/c3d87de3a3154db696988c6ef8f1ec8e~tplv-a9rns2rl98-image.image?rcl=202509191716572CDECC8AB61121AE652F&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758878218&amp;x-signature=ZoRRSrm8yiaipvBEyBwogTmlHGM%3D" alt="智能自适应非牛顿流体减速带实物图" class="w-full h-full object-cover">
+                        <p class="img-caption">
+</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">智能自适应非牛顿流体减速带</h3>
+                        <p class="mb-4"><span class="font-medium">实物产品：</span>永久型与临时型两种型号，满足不同场景需求</p>
+                        <p><span class="font-medium">技术文档：</span>包含材料配方、结构设计图、测试报告和商业分析报告</p>
+                        
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                            <div class="bg-light p-3 rounded-lg text-center">
+                                <i class="fa fa-file-text-o text-primary text-2xl mb-2"></i>
+                                <p class="text-sm">技术规格说明书</p>
+                            </div>
+                            <div class="bg-light p-3 rounded-lg text-center">
+                                <i class="fa fa-line-chart text-primary text-2xl mb-2"></i>
+                                <p class="text-sm">性能测试报告</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目细节 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-cogs text-white"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary">项目细节</h2>
+            </div>
+            
+            <!-- 涉及知识点 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-book text-primary"></i>
+                    </span>
+                    涉及知识点
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-light p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">材料科学与工程</h4>
+                        <p class="text-sm text-gray-600">非牛顿流体特性与应用</p>
+                    </div>
+                    <div class="bg-light p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">机械工程</h4>
+                        <p class="text-sm text-gray-600">结构设计与封装技术</p>
+                    </div>
+                    <div class="bg-light p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">数据科学与计算机科学</h4>
+                        <p class="text-sm text-gray-600">感知与控制技术</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 解决痛点 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-wrench text-primary"></i>
+                    </span>
+                    解决痛点
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="border-l-4 border-primary pl-4">
+                        <h4 class="font-medium mb-2">驾驶舒适度差</h4>
+                        <p class="text-sm">低速通过时流体保持柔软，消除无谓颠簸，显著提升守规车辆的驾乘体验。</p>
+                    </div>
+                    <div class="border-l-4 border-primary pl-4">
+                        <h4 class="font-medium mb-2">车辆损伤与高维护成本</h4>
+                        <p class="text-sm">柔性缓冲机制减少对车辆的冲击损耗；封装式设计提升材料耐久性，降低长期维护频率与成本。</p>
+                    </div>
+                    <div class="border-l-4 border-primary pl-4">
+                        <h4 class="font-medium mb-2">设置固定，缺乏智能化</h4>
+                        <p class="text-sm">通过材料的物理智能实现自适应，无需外部能源即可根据车速自动调节硬度，实现"精准惩戒"。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 市场现状 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-line-chart text-primary"></i>
+                    </span>
+                    市场现状
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span>目前国内外市场主流仍为传统的橡胶、金属或水泥减速带，功能单一。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span>极少数的"智能减速带"概念多采用复杂的机电液压升降结构，存在成本极高、可靠性差、维护复杂等问题。</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span>利用<strong>非牛顿流体</strong>的特性实现自适应硬度的减速带，尚无成熟规模应用的竞品，属于前沿创新领域。</span>
+                    </li>
+                </ul>
+                
+                <div class="mt-6 rounded-lg overflow-hidden shadow-md">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/2925d5060aa640839331ae0dd7810685~tplv-a9rns2rl98-image.image?rcl=20250919171731396759CE6455959AA2CD&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1758878254&amp;x-signature=vVR1pTxRpi8NKJB%2Fe%2F2ty7aUvDI%3D" alt="减速带市场对比图" class="w-full h-auto">
+                    <p class="img-caption">
+</p>
+                </div>
+            </div>
+            
+            <!-- 商业模式 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-briefcase text-primary"></i>
+                    </span>
+                    商业模式
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-light p-5 rounded-lg">
+                        <h4 class="font-medium mb-2 flex items-center">
+                            <i class="fa fa-building text-primary mr-2"></i>
+                            B2G（政府交管部门、市政单位）
+                        </h4>
+                        <p class="text-sm">作为智慧交通、智慧城市建设的一部分，向市政、路政部门提供新型智能道路设施，进行政府采购或试点项目合作。</p>
+                        <div class="mt-3 rounded overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/edf6f03b3b4f4d3c9f5563055ae8d5b0~tplv-a9rns2rl98-image.image?rcl=20250919171827FA4CB1F873D2FDF0A0E4&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1758878311&amp;x-signature=Q0TtsQQF89JtuJ9BUEoxejA80rs%3D" alt="市政合作示意图" class="w-full h-auto">
+                        </div>
+                    </div>
+                    <div class="bg-light p-5 rounded-lg">
+                        <h4 class="font-medium mb-2 flex items-center">
+                            <i class="fa fa-industry text-primary mr-2"></i>
+                            B2B（物业公司、大型园区、建筑承包商）
+                        </h4>
+                        <p class="text-sm">向大型商业园区、物流仓库、住宅物业、建筑工地销售或租赁临时型模块化减速带，满足其内部道路临时性、灵活性的安全管理需求。</p>
+                        <div class="mt-3 rounded overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/fb2b11925bfa44788d1b67b96edc3c24~tplv-a9rns2rl98-image.image?rcl=20250919171854FA4CB1F873D2FDF0B362&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1758878338&amp;x-signature=cUybha%2FR0FRP7F4nkbthN1xrXjo%3D" alt="商业园区应用示意图" class="w-full h-auto">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 产品优势 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-star text-primary"></i>
+                    </span>
+                    产品优势
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="flex flex-col h-full">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <h4 class="font-medium">物理智能，可靠高效</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 flex-grow">无需复杂电路和外部动力，依靠材料本身特性实现核心功能，结构简单，可靠性高，免维护。</p>
+                    </div>
+                    <div class="flex flex-col h-full">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <h4 class="font-medium">一体两用，部署灵活</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 flex-grow">提供永久安装与临时模块化两种型号，同时满足城市永久性道路和临时性场景的需求，应用范围广。</p>
+                    </div>
+                    <div class="flex flex-col h-full">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-3">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <h4 class="font-medium">双向受益，社会接受度高</h4>
+                        </div>
+                        <p class="text-sm text-gray-600 flex-grow">既有效惩戒超速，又优待守法车辆，解决了传统减速带引发的公众抵触情绪，更易于推广。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技术方案 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+                <h3 class="text-xl font-semibold mb-6 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-sitemap text-primary"></i>
+                    </span>
+                    技术方案
+                </h3>
+                <p class="mb-6 text-center">本系统采用"感知-响应"一体化的智能材料架构：</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-6 card-hover">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fa fa-flask text-2xl text-primary"></i>
+                        </div>
+                        <h4 class="font-semibold mb-3 text-center">核心功能层（非牛顿流体材料）</h4>
+                        <p class="text-sm text-center">研发具备优异剪切增稠效应、良好环境稳定性与耐久性的特种非牛顿流体作为功能介质。</p>
+                        <div class="mt-4 rounded-lg overflow-hidden">
+                            <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/592c3667817d48ccb76a0ad441063eee~tplv-a9rns2rl98-image.image?rcl=20250919172104717CADB93E6A2F5C9DF8&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758878464&amp;x-signature=K1J2TGo5ObnUGNhEIS26bz26%2FbE%3D" alt="非牛顿流体材料" class="w-full h-auto">
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-6 card-hover">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                            <i class="fa fa-cogs text-2xl text-primary"></i>
+                        </div>
+                        <h4 class="font-semibold mb-3 text-center">结构封装层（机械系统）</h4>
+                        <p class="text-sm text-center">设计高强度、高密封性的壳体结构，确保流体长期稳定工作，并提供标准化的安装接口。</p>
+                        <div class="mt-4 rounded-lg overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/9d872aeb0ee14fe680d1b50699399c48~tplv-a9rns2rl98-image.image?rcl=202509191723176017901E271D5BBCC10D&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1758878601&amp;x-signature=94%2FYvHgAIX6G6OkLEHnRU6KVSoM%3D" alt="机械封装结构" class="w-full h-auto">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 技术验证方法 -->
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mr-2">
+                        <i class="fa fa-check-square-o text-primary"></i>
+                    </span>
+                    技术验证方法
+                </h3>
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-cogs text-primary"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">台架测试</h4>
+                            <p class="text-sm text-gray-600">在实验室内模拟不同车速的冲击，使用力学传感器精确测量减速带在不同速度下的硬度变化曲线与缓冲效能。</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-car text-primary"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">实车路测</h4>
+                            <p class="text-sm text-gray-600">在封闭测试场地及合作园区内部道路进行实车测试，对比与传统减速带在车辆振动、噪音、减速效果等方面的差异。</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-tint text-primary"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium">耐久性与环境测试</h4>
+                            <p class="text-sm text-gray-600">模拟长期碾压、极端温度、雨水浸泡等环境，检验材料性能与封装结构的可靠性。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 适合学生 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-users text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-secondary">适合学生</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 mb-16">
+                <ul class="space-y-6">
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-flask text-xs text-primary"></i>
+                        </span>
+                        <div class="flex-1">
+                            <h4 class="font-medium">材料科学与工程</h4>
+                            <p class="text-sm text-gray-600">参与非牛顿流体配方研发与性能测试</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-cogs text-xs text-primary"></i>
+                        </span>
+                        <div class="flex-1">
+                            <h4 class="font-medium">机械工程与自动化</h4>
+                            <p class="text-sm text-gray-600">负责减速带壳体结构设计、封装与安装方案制定</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-code text-xs text-primary"></i>
+                        </span>
+                        <div class="flex-1">
+                            <h4 class="font-medium">数据科学与计算机科学（物联网方向）</h4>
+                            <p class="text-sm text-gray-600">开发感知系统与数据分析模型，优化自适应算法</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-road text-xs text-primary"></i>
+                        </span>
+                        <div class="flex-1">
+                            <h4 class="font-medium">土木工程与交通规划</h4>
+                            <p class="text-sm text-gray-600">研究减速带在不同道路环境中的应用与安装规范</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                            <i class="fa fa-briefcase text-xs text-primary"></i>
+                        </span>
+                        <div class="flex-1">
+                            <h4 class="font-medium">商业与创新</h4>
+                            <p class="text-sm text-gray-600">分析市场需求，制定商业模式与推广策略</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+                
+        <!-- 师资介绍 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-graduation-cap text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-secondary">师资介绍</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <p class="mb-6">双师制——顶尖技术导师+战略商业导师联合赋能</p>
+                
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 rounded-full overflow-hidden mr-4 flex-shrink-0">
+                                <img src="https://picsum.photos/id/1012/100/100" alt="技术导师Alan Cai" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-semibold text-lg">技术导师：Alan Cai</h4>
+                        </div>
+                        <ul class="space-y-3 pl-20 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 教育背景：</span>
+                                <span>16岁即以自主研制的语音对答人形机器人保送中国科学技术大学，后免试保送中科院。</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 教学成果：</span>
+                                <span>指导学员屡次斩获USACO铂金，机器人及创客项目多次入选国际青少年科创大赛决赛圈；近年所培养学员获斯坦福、伯克利、帝国理工、康奈尔等顶尖院校计算机及工程专业录取。</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 导师优势：</span>
+                                <span>兼具顶尖学术研发能力与市场化产品思维，擅长将深硬件研发、复杂算法以模块化、项目制方式融入教学，引导学生完成从创意到原型、从作品到产品的完整跨越。</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 rounded-full overflow-hidden mr-4 flex-shrink-0">
+                                <img src="https://picsum.photos/id/1000/100/100" alt="商科导师Nini Chen" class="w-full h-full object-cover">
+                            </div>
+                            <h4 class="font-semibold text-lg">商科导师：Nini Chen</h4>
+                        </div>
+                        <ul class="space-y-3 pl-20 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 教育背景：</span>
+                                <span>香港理工大学金融投资硕士，CFA二级持证者，精通企业估值、风险建模及科技创新项目的投资可行性分析。</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 职业经历：</span>
+                                <span>曾任职德勤风险咨询部顾问，为多家跨国科技企业提供合规与运营风控解决方案；曾任职国泰君安投行部，参与参与多个智能硬件及智慧交通领域融资项目。</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 辅导成果：</span>
+                                <span>指导团队获Conrad Challenge全国亚军，擅长帮助学生将技术成果转化为具有商业价值与社会影响力的解决方案。</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="font-medium mr-2">● 导师优势：</span>
+                                <span>兼具顶级机构风控底蕴与投行视角，擅长为学生项目注入商业基因，从市场需求、财务模型、融资策略等多维度夯实项目基础，提升科技作品的可落地性与长期竞争力。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程安排 -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                    <i class="fa fa-calendar text-white"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold text-secondary">课程安排</h2>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+               
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-light">
+                                <th class="py-3 px-4 text-left border-b">课时</th>
+                                <th class="py-3 px-4 text-left border-b">课程安排</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">2</td>
+                                <td class="py-3 px-4 border-b">项目启动与背景深度解析：课程导入、行业痛点剖析、项目分组与任务拆解</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">3</td>
+                                <td class="py-3 px-4 border-b">核心知识体系构建：非牛顿流体与智慧交通</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">4</td>
+                                <td class="py-3 px-4 border-b">技术方案设计：从理论到原型框架</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">3</td>
+                                <td class="py-3 px-4 border-b">商业逻辑与市场分析：让技术落地有方向</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">4</td>
+                                <td class="py-3 px-4 border-b">实验与测试方案制定：确保技术可行性</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">4</td>
+                                <td class="py-3 px-4 border-b">原型制作与方案优化：将设计落地为实体框架</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">3</td>
+                                <td class="py-3 px-4 border-b">商业分析报告撰写：让技术价值被看见</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">3</td>
+                                <td class="py-3 px-4 border-b">技术验证与问题迭代：让原型更完善</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4 border-b">2</td>
+                                <td class="py-3 px-4 border-b">项目整合与成果梳理：为展示做准备</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-3 px-4">2</td>
+                                <td class="py-3 px-4">项目成果展示与深度复盘</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 团队分工与项目收获 -->
+        <section class="mb-16">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 团队分工 -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                            <i class="fa fa-sitemap text-white"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-secondary">团队分工</h2>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+                            <div class="p-5 border-b md:border-b-0 md:border-r border-gray-100 bg-primary/5">
+                                <h4 class="font-semibold mb-2">CEO（队长）</h4>
+                                <p class="text-sm">统筹项目整体进度，协调各角色分工，对接导师与合作方</p>
+                            </div>
+                            <div class="p-5 border-b md:border-b-0 bg-primary/5">
+                                <h4 class="font-semibold mb-2">CTO（技术负责人）</h4>
+                                <p class="text-sm">带领技术团队开展硬件开发与软件开发，解决技术难题</p>
+                            </div>
+                            <div class="p-5 border-b md:border-b-0 md:border-r border-gray-100 bg-primary/5">
+                                <h4 class="font-semibold mb-2">CMO（市场/调研负责人）</h4>
+                                <p class="text-sm">负责区域营养问题调研、市场竞品分析，推广项目社会价值</p>
+                            </div>
+                            <div class="p-5 border-b md:border-b-0 bg-primary/5">
+                                <h4 class="font-semibold mb-2">CBO（商业负责人）</h4>
+                                <p class="text-sm">设计项目商业模式，制定财务规划，撰写商业计划书</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 border-t border-gray-100">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/122f8f7fd3b145b48f64f5cbd57628eb~tplv-a9rns2rl98-image.image?rcl=20250919172429294A40059402D57CC0EC&amp;rk3s=8e244e95&amp;rrcfp=2609e108&amp;x-expires=1758878673&amp;x-signature=cM2L9ZGj2UFJzGXkfJS%2BzGL3Ag4%3D" alt="团队协作示意图" class="w-full h-auto rounded-lg">
+                            <p class="img-caption">
+</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 项目收获 -->
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center mr-3">
+                            <i class="fa fa-trophy text-white"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-secondary">项目收获</h2>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                                    <i class="fa fa-certificate text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">学术与竞赛优势</h4>
+                                    <p class="text-sm text-gray-600">完成具有创新性的科技作品，可参加ISEF、全国青少年科技创新大赛等顶级赛事，为升学积累竞争力</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                                    <i class="fa fa-lightbulb-o text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">创新思维培养</h4>
+                                    <p class="text-sm text-gray-600">掌握设计思维方法论，学会从发现问题到解决问题的完整创新流程</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                                    <i class="fa fa-users text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">团队协作能力</h4>
+                                    <p class="text-sm text-gray-600">在跨学科团队中明确角色定位，提升沟通协调与项目管理能力</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center mt-0.5 mr-3 flex-shrink-0">
+                                    <i class="fa fa-cogs text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">实践技能提升</h4>
+                                    <p class="text-sm text-gray-600">获得材料实验、结构设计、原型制作等多方面的实践经验</p>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                      
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-secondary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h3 class="text-xl font-semibold mb-4">智能自适应非牛顿流体减速带项目</h3>
+                <p class="opacity-80 max-w-2xl mx-auto">探索智能材料在交通领域的创新应用，让道路更安全，通行更舒适</p>
+                <div class="mt-6 flex justify-center space-x-4">
+                    </div></div></div></footer></body></html>
